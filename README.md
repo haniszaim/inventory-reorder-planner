@@ -151,7 +151,25 @@ difference to Foods. All three categories remain below target.
 Treat this as promising, not proven:
 
 - I compared the two window lengths on the test year itself, which favours the better one.
-- I have not measured how much extra stock the higher service levels require.
+
+#### What the higher service costs
+
+Average stock value over the test year, in USD at selling price:
+
+| Category | Original formula | With review day | Monthly, last 90 days |
+|---|---|---|---|
+| Foods | 5,333 | 6,462 | 6,025 |
+| Household | 2,753 | 2,996 | 3,519 |
+| Hobbies | 2,614 | 2,793 | 3,654 |
+| **Total** | **10,700** | **12,251** | **13,198** |
+
+Compared with reorder points fixed for the year (review day included), monthly updates hold
+about 8% more stock. Household cycle service rises from 64% to 91% and Hobbies from 54% to
+83%. Foods holds 7% less stock with almost the same service. Compared with the original
+formula, both changes together need about 23% more stock.
+
+Selling price stands in for purchase cost, which M5 does not include. I have not estimated
+the cost of a lost sale, so I cannot say whether the extra stock pays for itself.
 
 The dashboard does **not** use monthly updates. It calculates from the last 365 days.
 
