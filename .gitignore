@@ -1,0 +1,15 @@
+# Kaggle data: download it from Kaggle instead of republishing it
+Data/
+data/
+
+# Python virtual environment and generated files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.env
+
+# Personal notes for the coding assistant
+CLAUDE.md
