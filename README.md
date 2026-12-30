@@ -97,10 +97,46 @@ Counts by status, a category filter, and a list of products sorted by urgency.
   order) produced orders covering more than 200 days. A store shares delivery costs across
   many products, so I lowered the cost and added a days-of-supply cap.
 
+## Backtest: the targets were not met
+
+I calculated reorder points from one year of sales (24 May 2014 to 23 May 2015), then
+replayed the following year (to 22 May 2016) day by day, with simulated lead times.
+
+- **Cycle service level:** share of order cycles with no lost sales before delivery.
+- **Fill rate:** share of units demanded that were sold.
+
+| Category | Target cycle service | Achieved | Fill rate |
+|---|---|---|---|
+| Foods | 98% | 83% | 98.4% |
+| Household | 95% | 55% | 93.1% |
+| Hobbies | 90% | 49% | 96.0% |
+
+To find the causes, I changed one thing at a time:
+
+| Cycle service | Original | Add one review day | Hindsight demand | Both |
+|---|---|---|---|---|
+| Foods | 83% | 94% | 82% | 95% |
+| Household | 55% | 64% | 86% | 93% |
+| Hobbies | 49% | 54% | 77% | 86% |
+
+- **Review period.** Stock is checked once a day, so orders are often placed after stock is
+  already below the reorder point. The formula ignored this. It was the main cause for Foods.
+- **Demand shift.** Household demand in the test year was 45% higher than in the training
+  year. Hobbies was 10% higher and Foods 6% lower.
+- **Still unexplained.** All categories stay below target even with both changes. Uneven
+  daily demand and weekday patterns are possible reasons that I have not tested.
+
+"Hindsight demand" calculates reorder points from the test year itself. It only shows how
+much the demand shift matters and could not be done in practice.
+
+The dashboard and SQL results above use the original formula, **without** the review day.
+
 ## Limitations
 
-- **Not backtested.** The service levels are targets. I have not yet replayed past sales to
-  count how often these reorder points would have run out.
+- **Service levels are not achieved.** See the backtest above.
+- **Favourable product selection.** The 50 products were chosen using sales from the test
+  year, so the backtest is not fully independent of them.
+- **One simulated run.** The backtest uses one set of random lead times.
 - **Simulated inputs.** Stock is spread between zero and twice the reorder point, so the
   number of urgent items reflects that choice.
 - **Hidden lost sales.** M5 has no stock records, so some zero-sales days may be days when
@@ -124,3 +160,4 @@ Requirements: Python with pandas and Jupyter, PostgreSQL with pgAdmin, and Power
 5. Run the other files in `SQL/` in numerical order, `02` to `07`. File `06` revises the
    assumptions made in `05`.
 6. In Power BI, connect to the database and load `public.reorder_list`.
+7. Run `2-backtest.ipynb` to repeat the backtest.
