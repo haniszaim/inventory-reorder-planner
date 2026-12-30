@@ -88,6 +88,19 @@ sqrt(2 x annual demand x ordering cost / (holding rate x unit price))
 
 Counts by status, a category filter, and a list of products sorted by urgency.
 
+## Why these choices
+
+| Choice | Reason |
+|---|---|
+| Best sellers in each category | Stockouts on fast sellers lose the most sales, and a mix allows categories to be compared |
+| Last 365 days of demand | Recent sales matter most, and a full year includes every season once |
+| Statistical safety stock, not max-average | Max-average is driven by one unusual day and would hold far more stock |
+| Different service levels | Food sells fastest, so its stockouts lose the most sales. Slower hobby items can accept more risk |
+| Cap on days of supply | Food can expire, and the order formula does not know that |
+| Backtest | A formula's target is only a claim until it is tested on sales it has not seen |
+| Monthly recalculation | Demand changed between years, so fixed reorder points went out of date |
+| Measuring stock cost | Higher service needs money, and a manager has to weigh the two |
+
 ## What the analysis showed
 
 - **Lead time matters as much as sales volume.** HOBBIES_1_048 sells 13.72 units a day and
