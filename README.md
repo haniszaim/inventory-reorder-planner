@@ -16,8 +16,8 @@ For the simulated stock position on 22 May 2016:
 | Status | Products | Meaning |
 |---|---|---|
 | Urgent | 15 | Stock runs out before a normal delivery could arrive |
-| Order | 6 | Stock is at or below the reorder point |
-| OK | 29 | No action needed |
+| Order | 9 | Stock is at or below the reorder point |
+| OK | 26 | No action needed |
 
 Urgent items need more than a normal order, such as a faster delivery or a substitute.
 
@@ -55,16 +55,19 @@ department (FOODS_3).
 
 Demand figures use the last 365 days of data.
 
+**Protection period:** stock is checked once a day, so it must cover the lead time plus one
+review day.
+
 **Safety stock**, covering both higher demand and late delivery:
 
 ```text
-Z x sqrt(lead time x demand std^2 + average demand^2 x lead time std^2)
+Z x sqrt(protection period x demand std^2 + average demand^2 x lead time std^2)
 ```
 
 **Reorder point:**
 
 ```text
-average daily demand x lead time + safety stock
+average daily demand x protection period + safety stock
 ```
 
 **Order quantity** (Economic Order Quantity), limited by a maximum number of days of supply:
@@ -88,10 +91,10 @@ Counts by status, a category filter, and a list of products sorted by urgency.
 ## What the analysis showed
 
 - **Lead time matters as much as sales volume.** HOBBIES_1_048 sells 13.72 units a day and
-  has a reorder point of 192. FOODS_3_252 sells 38.65 units a day and has a reorder point
-  of 186. The hobby item's simulated lead time is 10 days, against 3 for the food item.
+  has a reorder point of 207. FOODS_3_252 sells 38.65 units a day and has a reorder point
+  of 232. The hobby item's simulated lead time is 10 days, against 3 for the food item.
 - **The choice of safety stock method matters.** For FOODS_3_090, the max-average method
-  gives 1,151 units and the statistical method gives 126. Max-average is driven by the
+  gives 1,151 units and the statistical method gives 142. Max-average is driven by the
   single busiest day.
 - **Assumptions need a sense check.** My first ordering costs ($20 to $40 per product per
   order) produced orders covering more than 200 days. A store shares delivery costs across
@@ -129,7 +132,9 @@ To find the causes, I changed one thing at a time:
 "Hindsight demand" calculates reorder points from the test year itself. It only shows how
 much the demand shift matters and could not be done in practice.
 
-The dashboard and SQL results above use the original formula, **without** the review day.
+Because of this test, the SQL formula and dashboard now include the review day. The demand
+shift problem is not solved. Recalculating reorder points regularly from recent sales is a
+possible remedy that I have not tested.
 
 ## Limitations
 
@@ -157,7 +162,7 @@ Requirements: Python with pandas and Jupyter, PostgreSQL with pgAdmin, and Power
 3. In pgAdmin, create a database named `inventory_planner`.
 4. Run `SQL/01_create_table.sql`, then import `sales_clean.csv` into the `sales` table
    (format CSV, header on).
-5. Run the other files in `SQL/` in numerical order, `02` to `07`. File `06` revises the
-   assumptions made in `05`.
+5. Run the other files in `SQL/` in numerical order, `02` to `08`. File `06` revises the
+   assumptions made in `05`, and `08` adds the review day to `04`.
 6. In Power BI, connect to the database and load `public.reorder_list`.
 7. Run `2-backtest.ipynb` to repeat the backtest.
