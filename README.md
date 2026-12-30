@@ -132,9 +132,28 @@ To find the causes, I changed one thing at a time:
 "Hindsight demand" calculates reorder points from the test year itself. It only shows how
 much the demand shift matters and could not be done in practice.
 
-Because of this test, the SQL formula and dashboard now include the review day. The demand
-shift problem is not solved. Recalculating reorder points regularly from recent sales is a
-possible remedy that I have not tested.
+Because of this test, the SQL formula and dashboard now include the review day.
+
+### Testing a remedy for the demand shift
+
+I then recalculated the reorder points at the start of each month, using only sales from
+before that month (review day included).
+
+| Category | Target | Fixed all year | Monthly, last 365 days | Monthly, last 90 days |
+|---|---|---|---|---|
+| Foods | 98% | 94.2% | 94.3% | 93.6% |
+| Household | 95% | 63.6% | 78.7% | 91.3% |
+| Hobbies | 90% | 53.8% | 66.5% | 83.0% |
+
+Monthly updates from recent sales helped Household and Hobbies a lot, but made little
+difference to Foods. All three categories remain below target.
+
+Treat this as promising, not proven:
+
+- I compared the two window lengths on the test year itself, which favours the better one.
+- I have not measured how much extra stock the higher service levels require.
+
+The dashboard does **not** use monthly updates. It calculates from the last 365 days.
 
 ## Limitations
 
